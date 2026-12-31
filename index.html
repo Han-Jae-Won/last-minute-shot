@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- lms-v3-cinematic : 실사풍 몰입 HUD·깊이감·입체 골키퍼 업그레이드 -->
+<!-- lms-v4 : 한 화면 고정·바람/연속골/구석보너스/수비수·궤적 미리보기·사운드 강화 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -7,42 +7,48 @@
 <title>마지막 1분 슛</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding-bottom:18px;
+html,body{height:100%}body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;height:100dvh;overflow:hidden;padding:6px 0 8px;
 background:
  radial-gradient(ellipse 70% 34% at 8% -4%,rgba(186,230,253,.35),transparent 60%),
  radial-gradient(ellipse 70% 34% at 92% -4%,rgba(186,230,253,.35),transparent 60%),
  radial-gradient(ellipse 90% 55% at 50% 108%,rgba(34,197,94,.28),transparent 65%),
  linear-gradient(180deg,#020617 0%,#0b1e3a 34%,#0b3d2e 72%,#052e1b 100%)}
-header{width:100%;max-width:520px;padding:10px 14px;margin-top:10px;background:linear-gradient(180deg,rgba(15,23,42,.92),rgba(2,6,23,.78));border:1px solid rgba(250,204,21,.45);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1{font-size:21px;margin:0;letter-spacing:-.5px;text-shadow:0 2px 10px rgba(56,189,248,.55)}
+header{width:min(96vw,520px);padding:7px 12px;flex:none;background:linear-gradient(180deg,rgba(15,23,42,.92),rgba(2,6,23,.78));border:1px solid rgba(250,204,21,.45);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:19px;margin:0;letter-spacing:-.5px;text-shadow:0 2px 10px rgba(56,189,248,.55)}
 button{background:linear-gradient(180deg,#fde047,#f59e0b);color:#111;border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:14px;
 box-shadow:0 3px 0 #92400e,0 6px 14px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s,filter .15s}
 button:hover{filter:brightness(1.07)}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 #92400e,0 3px 8px rgba(0,0,0,.35)}
 button.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 12px rgba(0,0,0,.25);backdrop-filter:blur(4px)}
-#hud{width:100%;max-width:520px;display:flex;gap:6px;padding:8px 0 0}
-#objective{width:100%;max-width:520px;margin-top:8px;padding:8px 12px;border-radius:12px;text-align:center;font-weight:800;font-size:14px;letter-spacing:-.2px;color:#fef9c3;background:linear-gradient(90deg,transparent,rgba(127,29,29,.85) 18%,rgba(185,28,28,.9) 50%,rgba(127,29,29,.85) 82%,transparent);border-top:1px solid rgba(250,204,21,.7);border-bottom:1px solid rgba(250,204,21,.7);text-shadow:0 2px 6px #000}
+#hud{width:min(96vw,520px);display:flex;gap:6px;padding:6px 0 0;flex:none}
+#objective{width:min(96vw,520px);margin-top:6px;padding:6px 8px;flex:none;white-space:nowrap;overflow:hidden}border-radius:12px;text-align:center;font-weight:800;font-size:13px;letter-spacing:-.2px;color:#fef9c3;background:linear-gradient(90deg,transparent,rgba(127,29,29,.85) 18%,rgba(185,28,28,.9) 50%,rgba(127,29,29,.85) 82%,transparent);border-top:1px solid rgba(250,204,21,.7);border-bottom:1px solid rgba(250,204,21,.7);text-shadow:0 2px 6px #000}
 #objective b{color:#fff;background:rgba(0,0,0,.35);padding:1px 8px;border-radius:999px}
-.stat{flex:1;background:linear-gradient(180deg,rgba(15,23,42,.78),rgba(2,6,23,.62));border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:7px 4px;text-align:center;
+.stat{flex:1;background:linear-gradient(180deg,rgba(15,23,42,.78),rgba(2,6,23,.62));border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:5px 4px;text-align:center;
 box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px rgba(0,0,0,.3)}
-.stat b{display:block;font-size:21px;line-height:1.15;font-variant-numeric:tabular-nums;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.stat b{display:block;font-size:19px;line-height:1.15;font-variant-numeric:tabular-nums;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 .stat span{font-size:11px;opacity:.85}
 .stat.danger{border-color:#f87171;background:linear-gradient(180deg,rgba(127,29,29,.9),rgba(69,10,10,.75));animation:dangerPulse .5s ease-in-out infinite alternate}
 .stat.danger b{color:#fecaca}
 @keyframes dangerPulse{from{box-shadow:0 0 0 rgba(239,68,68,0)}to{box-shadow:0 0 22px rgba(239,68,68,.85)}}
-#wrap{position:relative;width:min(96vw,520px)}
+#wrap{position:relative;flex:none;margin-top:6px;width:min(96vw,520px,calc((100dvh - 238px)*.8125))}
+#power{position:absolute;left:10px;right:10px;bottom:10px;height:22px;border-radius:999px;background:rgba(2,6,23,.68);border:1px solid rgba(255,255,255,.4);overflow:hidden;opacity:0;transition:opacity .15s;pointer-events:none}
+#power.on{opacity:1}#powerFill{height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#4ade80,#facc15,#ef4444);border-radius:999px}
+#power span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;text-shadow:0 1px 4px #000}
+#objective .chip{background:rgba(2,6,23,.45);border:1px solid rgba(255,255,255,.35);padding:1px 7px;border-radius:999px;margin-left:5px;font-size:12px}
+#objective .chip.hot{color:#fde68a;border-color:#facc15;box-shadow:0 0 12px rgba(250,204,21,.55)}
 canvas{width:100%;display:block;border-radius:18px;filter:saturate(1.12) contrast(1.05);touch-action:none;background:#14532d;
 border:2px solid rgba(255,255,255,.28);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 4px rgba(2,6,23,.35),0 0 34px rgba(56,189,248,.18)}
 #msg{position:absolute;inset:auto 0 42% 0;text-align:center;font-size:36px;font-weight:900;letter-spacing:-.5px;
 text-shadow:0 3px 0 rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.75),0 0 26px rgba(250,204,21,.45);pointer-events:none;opacity:0;transform:scale(.8);transition:opacity .18s,transform .18s}
 #msg.pop{opacity:1;transform:scale(1.06)}
-#hint{padding:9px 12px 8px;font-size:13px;opacity:.92;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-#startBtn{font-size:17px;padding:13px 34px;border-radius:999px}
+#hint{padding:6px 10px 5px;font-size:12.5px;opacity:.92;text-align:center;flex:none;max-width:96vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+#startBtn{font-size:16px;padding:10px 32px;border-radius:999px;flex:none}
 .modal{position:fixed;inset:0;background:rgba(2,6,23,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:10;backdrop-filter:blur(3px)}
 .modal.on{display:flex}
 .card{background:linear-gradient(180deg,#fff,#f0fdf4);color:#111;border-radius:20px;max-width:440px;width:100%;padding:22px;line-height:1.55;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .card h2{margin-top:0}
-@media (max-width:380px){h1{font-size:18px}.stat b{font-size:18px}#msg{font-size:30px}button{padding:7px 10px;font-size:13px}}
+@media (max-width:380px){h1{font-size:17px}.stat b{font-size:17px}#msg{font-size:29px}button{padding:6px 9px;font-size:12.5px}#objective{font-size:12px}}
+@media (max-height:520px){#hint,#objective{display:none}#wrap{width:min(96vw,520px,calc((100dvh - 162px)*.8125))}header{padding:4px 10px}.stat b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -53,16 +59,17 @@ text-shadow:0 3px 0 rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.75),0 0 26px rgba(250
  <div class="stat"><b id="shots">0</b><span>슛</span></div>
  <div class="stat"><b id="best">0</b><span>최고 골</span></div>
 </div>
-<div id="objective">🎯 현재 목표 &nbsp;<b id="objectiveText">4골 넣어 역전 우승!</b></div>
-<div id="wrap"><canvas id="cv" width="520" height="640"></canvas><div id="msg"></div></div>
-<div id="hint">공을 위쪽으로 그어 슛하세요. 옆으로 휘게 그으면 공이 휘어 갑니다!</div>
+<div id="objective">🎯 <b id="objectiveText">4골 넣어 역전 우승!</b><span class="chip" id="windChip">🌬 무풍</span><span class="chip" id="streakChip">🔥 연속 0</span></div>
+<div id="wrap"><canvas id="cv" width="520" height="640"></canvas><div id="msg"></div><div id="power"><div id="powerFill"></div><span id="powerText">파워</span></div></div>
+<div id="hint">공을 위로 그어 슛! 휘게 그으면 커브 · 구석·연속 골은 보너스 시간</div>
 <button id="startBtn">▶ 경기 시작</button>
 
 <div class="modal" id="help"><div class="card">
 <h2>도움말</h2>
 <p><b>목표:</b> 마지막 1분, 0:3으로 뒤지고 있어요. 시간 안에 <b>4골</b>을 넣어 역전 우승하세요. 3골이면 무승부예요.</p>
 <p><b>노는 법:</b> 공에서 골대 쪽으로 손가락(마우스)을 그어 슛합니다. 그은 방향이 슛 방향, 옆으로 휘게 그은 만큼 공이 휘어 갑니다. 세게·길게 그을수록 강하게 찹니다.</p>
-<p><b>규칙:</b> 골을 넣으면 시간이 <b>+5초</b> 늘어나지만 골키퍼가 더 빨라져요. 골키퍼를 피해 구석을 노리고, 휘어 차서 속여 보세요.</p>
+<p><b>규칙:</b> 골을 넣으면 시간이 <b>+5초</b> 늘어나지만 골키퍼가 더 빨라지고, 1골 뒤부터는 <b>수비수</b>가 앞을 막아요.</p>
+<p><b>보너스:</b> 골대 <b>구석</b>에 넣으면 +2초, <b>연속 골</b>이면 +2초가 더 붙어요(최대 +9초). 슛마다 <b>바람</b>이 바뀌니 위쪽 바람 표시를 보고 반대쪽으로 휘어 차 보세요. 그을 때 보이는 점선은 예상 궤적, 아래 막대는 파워예요.</p>
 <button onclick="document.getElementById('help').classList.remove('on')">닫기</button>
 </div></div>
 
@@ -72,6 +79,9 @@ const W=520,H=640,goal={x:110,y:70,w:300,h:110};
 let state='ready',time=60,goals=0,shots=0,sound=true,best=+localStorage.getItem('lms-best')||0;
 let ball,keeper,drag=null,last=0,particles=[];
 let trail=[],excitement=0,shake=0,lastTickSec=-1,msgTimer=null;
+let streak=0,bestStreak=0,cornerGoals=0,wind=0,netRipple=0,beatT=0,defender={x:W/2,y:372};
+function newWind(){wind=[-260,-140,0,0,140,260][(Math.random()*6)|0];const c=document.getElementById('windChip');c.textContent=wind===0?'🌬 무풍':'🌬 '+(wind<0?'◀'.repeat(Math.abs(wind)>180?2:1):'▶'.repeat(wind>180?2:1))+' 바람';}
+function updateStreak(){const c=document.getElementById('streakChip');c.textContent='🔥 연속 '+streak;c.classList.toggle('hot',streak>=2);}
 document.getElementById('best').textContent=best;
 function resetBall(){ball={x:W/2,y:H-90,vx:0,vy:0,r:18,flying:false,curve:0,spin:0};trail=[];}
 function resetKeeper(){keeper={x:W/2,y:goal.y+goal.h-25,tx:W/2,speed:120+goals*45,diving:false};}
@@ -154,6 +164,13 @@ function postSound(){[1568,2093,2637,3520].forEach((f,i)=>tone(f,.55-i*.08,'sine
  noiseHit(.06,.18,3000,'highpass');crowdSwell(1.0,.18,1000,480,.06);}
 function missSound(){tone(300,.4,'sine',.13,-140);crowdSwell(1.1,.18,950,430,.04);}
 function tickSound(urgent){tone(urgent?1568:1046,.07,'square',urgent?.1:.06);}
+function netSound(){noiseHit(.45,.22,2600,'highpass',0,700);noiseHit(.3,.12,900,'bandpass',.03,420);}
+function cornerSound(){[1568,2093,2637].forEach((f,i)=>tone(f,.35,'sine',.14,0,i*.07));}
+function blockSound(){tone(95,.22,'sine',.5,-40);noiseHit(.18,.3,300,'lowpass');crowdSwell(.9,.2,850,400,.04);}
+function whooshSound(strength){noiseHit(.5,.10+strength*.12,500,'bandpass',0,2400);}
+function drumSound(urgent){tone(urgent?82:68,.16,'sine',urgent?.34:.2,-30);if(urgent)tone(1200,.04,'square',.035,0,.02);}
+function chantSound(){[392,392,523.25].forEach((f,i)=>tone(f,.22,'triangle',.16,0,i*.16));crowdSwell(1.2,.3,600,1500);}
+function clickSound(){tone(880,.06,'triangle',.1);}
 function speak(t){if(!sound||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=1.05;speechSynthesis.speak(u);}
 // stadium ambience: looped filtered crowd noise with a slow breathing LFO
 function bgStart(){
@@ -175,12 +192,14 @@ function bgStop(){
 document.getElementById('soundBtn').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 소리':'🔇 무음';
  if(!sound){bgStop();speechSynthesis&&speechSynthesis.cancel();}
  else{audio();if(state==='play')bgStart();}};
-document.getElementById('helpBtn').onclick=()=>document.getElementById('help').classList.add('on');
+document.getElementById('helpBtn').onclick=()=>{clickSound();document.getElementById('help').classList.add('on');};
 // --- input ---
 function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
 cv.addEventListener('pointerdown',e=>{if(state!=='play'||ball.flying)return;drag=[pos(e)];cv.setPointerCapture(e.pointerId);});
-cv.addEventListener('pointermove',e=>{if(drag)drag.push(pos(e));});
+function dragInfo(){const a=drag[0],b=drag[drag.length-1],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;let dev=0;for(const p of drag){const d=((p.x-a.x)*dy-(p.y-a.y)*dx)/len;if(Math.abs(d)>Math.abs(dev))dev=d;}return{dx,dy,len,dev,power:Math.min(1.25,Math.max(.55,len/320))};}
+cv.addEventListener('pointermove',e=>{if(!drag)return;drag.push(pos(e));const i=dragInfo(),bar=document.getElementById('power');bar.classList.add('on');document.getElementById('powerFill').style.width=Math.min(100,i.len/3.4)+'%';document.getElementById('powerText').textContent='파워 '+Math.round(Math.min(100,i.len/3.4))+'%'+(Math.abs(i.dev)>14?(i.dev>0?' · 왼쪽 커브':' · 오른쪽 커브'):'');});
 cv.addEventListener('pointerup',e=>{
+ document.getElementById('power').classList.remove('on');
  if(!drag||drag.length<2){drag=null;return;}
  const a=drag[0],b=drag[drag.length-1],dx=b.x-a.x,dy=b.y-a.y;
  // curvature: max lateral deviation from straight line
@@ -191,14 +210,14 @@ cv.addEventListener('pointerup',e=>{
  shots++;ball.flying=true;trail=[];
  const power=Math.min(1.25,Math.max(.55,len/320));
  ball.vx=dx*2.6*power; ball.vy=dy*3.4*power;
- ball.curve=-dev*2.2; // swipe bulging right -> curve left etc.
- kickSound();
+ ball.curve=-dev*14; // swipe bulging right -> curve left etc.
+ kickSound();whooshSound(power);
  // keeper reacts after delay, faster each goal
  const react=Math.max(90,340-goals*45);
  setTimeout(()=>{if(ball.flying){keeper.diving=true;
    // predict x at goal line (imperfect)
    const t=(goal.y+goal.h-ball.y)/(ball.vy||-1);
-   keeper.tx=Math.max(goal.x+20,Math.min(goal.x+goal.w-20,ball.x+ball.vx*t+ball.curve*t*t/2+(Math.random()*70-35)));
+   keeper.tx=Math.max(goal.x+20,Math.min(goal.x+goal.w-20,ball.x+ball.vx*t+(ball.curve+wind)*t*t/2+(Math.random()*70-35)));
  }},react);
  updateHud();
 });
@@ -208,7 +227,7 @@ function updateHud(){document.getElementById('time').textContent=Math.ceil(Math.
  document.getElementById('shots').textContent=shots;
  document.getElementById('timeStat').classList.toggle('danger',state==='play'&&time<=10.05);
  const need=Math.max(0,4-goals);
- document.getElementById('objectiveText').textContent=state==='over'?(goals>=4?'역전 우승 달성! 🏆':goals===3?'무승부 — 다음엔 역전!':'경기 종료 — 다시 도전!'):need>0?need+'골 더 넣으면 역전 우승!':'역전 성공! 끝까지 지켜라!';}
+ document.getElementById('objectiveText').textContent=state==='over'?(goals>=4?'역전 우승 달성! 🏆':goals===3?'무승부 — 다음엔 역전!':'경기 종료 — 다시 도전!'):need>0?need+'골 더! 역전 우승':'역전 성공! 지켜라!';}
 function burstConfetti(x,y,n){
  const cols=['#facc15','#ffffff','#38bdf8','#f472b6','#4ade80','#fb923c','#a78bfa'];
  for(let i=0;i<n;i++)particles.push({x:x+(Math.random()-.5)*180,y:y+(Math.random()-.5)*30,
@@ -218,15 +237,22 @@ function burstConfetti(x,y,n){
 }
 function endShot(kind){
  ball.flying=false;
- if(kind==='goal'){goals++;time+=5;msg('⚽ 골! +5초');goalSound();speak('골! 시간이 늘어났어요.');
+ if(kind==='goal'){goals++;streak++;bestStreak=Math.max(bestStreak,streak);
+   const corner=ball.x<goal.x+54||ball.x>goal.x+goal.w-54;
+   if(corner)cornerGoals++;
+   const bonus=5+(corner?2:0)+(streak>=2?2:0);time+=bonus;netRipple=1;
+   msg(corner?'🎯 구석 골! +'+bonus+'초':streak>=2?'🔥 '+streak+'연속 골! +'+bonus+'초':'⚽ 골! +'+bonus+'초');
+   goalSound();netSound();if(corner)cornerSound();if(streak>=2)chantSound();
+   speak(corner?'구석 골! 보너스 시간이 붙었어요.':streak>=2?streak+'연속 골!':'골! 시간이 늘어났어요.');
    excitement=1;shake=7;burstConfetti(ball.x,goal.y+goal.h-10,150);
    burstConfetti(goal.x+20,goal.y+30,40);burstConfetti(goal.x+goal.w-20,goal.y+30,40);
    if(goals>best){best=goals;localStorage.setItem('lms-best',best);document.getElementById('best').textContent=best;}
- } else if(kind==='save'){msg('🧤 골키퍼 선방!');saveSound();speak('아쉽게 막혔어요.');excitement=Math.max(excitement,.45);}
- else if(kind==='post'){msg('🥅 골대!');postSound();shake=4;excitement=Math.max(excitement,.5);}
- else {msg('빗나갔어요');missSound();}
- updateHud();
- setTimeout(()=>{if(state==='play'){resetBall();resetKeeper();}},650);
+ } else if(kind==='save'){streak=0;msg('🧤 골키퍼 선방!');saveSound();speak('아쉽게 막혔어요.');excitement=Math.max(excitement,.45);}
+ else if(kind==='block'){streak=0;msg('🛡 수비수 차단!');blockSound();shake=5;speak('수비수에게 막혔어요. 휘어 차 보세요.');excitement=Math.max(excitement,.5);}
+ else if(kind==='post'){streak=0;msg('🥅 골대!');postSound();shake=4;excitement=Math.max(excitement,.5);}
+ else {streak=0;msg('빗나갔어요');missSound();}
+ updateStreak();updateHud();
+ setTimeout(()=>{if(state==='play'){resetBall();resetKeeper();newWind();}},650);
 }
 function finish(){
  state='over';updateHud();bgStop();
@@ -239,6 +265,7 @@ function finish(){
 }
 document.getElementById('startBtn').onclick=()=>{
  time=60;goals=0;shots=0;state='play';lastTickSec=-1;excitement=.4;particles=[];
+ streak=0;bestStreak=0;cornerGoals=0;beatT=0;newWind();updateStreak();clickSound();
  resetBall();resetKeeper();updateHud();
  document.getElementById('startBtn').textContent='경기 중…';
  audio();bgStart();whistle(.45);crowdSwell(1.4,.26,520,1300,.1);
@@ -253,11 +280,19 @@ function step(ts){
   if(time>0&&sec<=10&&sec!==lastTickSec){lastTickSec=sec;tickSound(sec<=3);}
   if(time<=0){time=0;updateHud();finish();}
   else updateHud();
+  beatT-=dt;if(beatT<=0&&state==='play'){drumSound(time<=10.05);beatT=time<=10.05?.42:.85;}
+  defender.x=W/2+Math.sin(ts/(goals>=3?520:700))*(105+goals*10);
   // keeper idle sway / dive
   if(!keeper.diving)keeper.x=W/2+Math.sin(ts/450)*(40+goals*8);
   else{const d=keeper.tx-keeper.x,s=keeper.speed*dt;keeper.x+=Math.abs(d)<s?d:Math.sign(d)*s;}
   if(ball.flying){
-   ball.vx+=ball.curve*dt;ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.spin+=dt*10;
+   const prevY=ball.y,prevX=ball.x;
+   ball.vx+=(ball.curve+wind)*dt;ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.spin+=dt*10;
+   if(streak>=2)particles.push({x:ball.x+(Math.random()-.5)*14,y:ball.y+ball.r*.6,vx:(Math.random()-.5)*60,vy:90+Math.random()*90,life:.45,w:6,h:6,rot:Math.random()*3,vr:4,c:Math.random()<.5?'#fb923c':'#facc15'});
+   if(goals>=1&&prevY>defender.y&&ball.y<=defender.y){
+     const ix=prevX+(ball.x-prevX)*(prevY-defender.y)/Math.max(1,prevY-ball.y);
+     if(Math.abs(ix-defender.x)<34){ball.x=ix;ball.y=defender.y;endShot('block');}
+   }
    ball.r=Math.max(11,18-(H-90-ball.y)/60);
    trail.push({x:ball.x,y:ball.y,r:ball.r});if(trail.length>16)trail.shift();
    const inGoalX=ball.x>goal.x+8&&ball.x<goal.x+goal.w-8;
@@ -271,7 +306,7 @@ function step(ts){
    if(ball.x<-30||ball.x>W+30||ball.y<-40)if(ball.flying)endShot('miss');
   }
  }
- excitement=Math.max(0,excitement-dt*.35);
+ excitement=Math.max(0,excitement-dt*.35);netRipple=Math.max(0,netRipple-dt*1.4);
  shake=Math.max(0,shake-dt*22);
  particles=particles.filter(p=>p.life>0);
  for(const p of particles){p.life-=dt;p.x+=p.vx*dt+Math.sin(p.life*9+p.rot)*26*dt;p.y+=p.vy*dt;p.vy+=430*dt;p.vx*=(1-dt*.7);p.rot+=p.vr*dt;}
@@ -372,7 +407,13 @@ function drawGoal(){
  net.addColorStop(0,'rgba(191,219,254,.34)');net.addColorStop(1,'rgba(255,255,255,.14)');
  ctx.fillStyle=net;ctx.fillRect(x,y,w,h);
  ctx.strokeStyle='rgba(255,255,255,.42)';ctx.lineWidth=1;
- for(let nx=x;nx<=x+w;nx+=15){ctx.beginPath();ctx.moveTo(nx,y);ctx.lineTo(nx,y+h);ctx.stroke();}
+ for(let nx=x;nx<=x+w;nx+=15){ctx.beginPath();
+  for(let ny=y;ny<=y+h;ny+=11){const off=Math.sin(ny/16+performance.now()/90)*7*netRipple;ny===y?ctx.moveTo(nx+off,ny):ctx.lineTo(nx+off,ny);}ctx.stroke();}
+ // golden corner targets (bonus zones)
+ for(const cx of[x+27,x+w-27]){const pu=1+Math.sin(performance.now()/260)*.12;
+  ctx.save();ctx.strokeStyle='rgba(250,204,21,.95)';ctx.lineWidth=3;ctx.shadowColor='rgba(250,204,21,.9)';ctx.shadowBlur=10;
+  ctx.beginPath();ctx.arc(cx,y+h-27,17*pu,0,7);ctx.stroke();
+  ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(cx,y+h-27,4,0,7);ctx.fill();ctx.restore();}
  for(let ny=y;ny<=y+h;ny+=15){ctx.beginPath();ctx.moveTo(x,ny);ctx.lineTo(x+w,ny);ctx.stroke();}
  ctx.strokeStyle='rgba(255,255,255,.16)';
  for(let nx=x-h;nx<x+w;nx+=15){ctx.beginPath();ctx.moveTo(Math.max(x,nx),y+Math.max(0,x-nx));
@@ -416,6 +457,25 @@ function drawKeeper(ts){
   ctx.strokeStyle='#dc2626';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(gx,ay-10,10,0,7);ctx.stroke();}
  ctx.restore();
 }
+function drawDefender(ts){
+ const bounce=Math.abs(Math.sin(ts/240))*2.5;
+ ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(defender.x,defender.y+40,40,9,0,0,7);ctx.fill();
+ ctx.save();ctx.translate(defender.x,defender.y-bounce);ctx.lineCap='round';
+ ctx.strokeStyle='#1e293b';ctx.lineWidth=10;
+ ctx.beginPath();ctx.moveTo(-6,12);ctx.lineTo(-15,36);ctx.moveTo(6,12);ctx.lineTo(15,36);ctx.stroke();
+ ctx.fillStyle='#0f172a';ctx.beginPath();ctx.ellipse(-17,38,8,4,0,0,7);ctx.ellipse(17,38,8,4,0,0,7);ctx.fill();
+ ctx.strokeStyle='#dc2626';ctx.lineWidth=9;
+ ctx.beginPath();ctx.moveTo(-12,-12);ctx.lineTo(-34,-24);ctx.moveTo(12,-12);ctx.lineTo(34,-24);ctx.stroke();
+ const jg=ctx.createLinearGradient(-16,0,16,0);jg.addColorStop(0,'#991b1b');jg.addColorStop(.5,'#ef4444');jg.addColorStop(1,'#b91c1c');
+ ctx.fillStyle=jg;rr(-16,-24,32,40,9);ctx.fill();
+ ctx.fillStyle='#fff';ctx.font='900 15px sans-serif';ctx.textAlign='center';ctx.fillText('4',0,2);
+ ctx.fillStyle='#111827';rr(-14,13,28,9,4);ctx.fill();
+ const hg=ctx.createRadialGradient(-3,-36,2,0,-33,12);hg.addColorStop(0,'#fde8d7');hg.addColorStop(1,'#d99a6c');
+ ctx.fillStyle=hg;ctx.beginPath();ctx.arc(0,-33,11,0,7);ctx.fill();
+ ctx.fillStyle='#111827';ctx.beginPath();ctx.arc(0,-37,11,Math.PI,0);ctx.fill();ctx.fillRect(-11,-38,22,5);
+ ctx.beginPath();ctx.arc(-3.5,-32,1.5,0,7);ctx.arc(3.5,-32,1.5,0,7);ctx.fill();
+ ctx.restore();
+}
 function drawBall(ts){
  // ground shadow: shrinks/fades as the ball flies toward the goal
  const prog=Math.max(0,Math.min(1,(H-90-ball.y)/(H-90-(goal.y+goal.h))));
@@ -424,7 +484,7 @@ function drawBall(ts){
  ctx.ellipse(ball.x+6,shY,ball.r*(1.05-prog*.35),ball.r*.34,0,0,7);ctx.fill();
  // motion trail
  trail.forEach((p,i)=>{const a=(i+1)/trail.length;
-  ctx.globalAlpha=a*.30;ctx.fillStyle='#fef9c3';
+  ctx.globalAlpha=a*(streak>=2?.5:.30);ctx.fillStyle=streak>=2?'#fb923c':'#fef9c3';
   ctx.beginPath();ctx.arc(p.x,p.y,p.r*(.45+a*.5),0,7);ctx.fill();});
  ctx.globalAlpha=1;
  ctx.save();ctx.translate(ball.x,ball.y);
@@ -472,6 +532,17 @@ function draw(ts){
   ctx.lineTo(b.x+Math.cos(ang-2.6)*13,b.y+Math.sin(ang-2.6)*13);ctx.closePath();ctx.fill();
   ctx.restore();
  }
+ if(goals>=1&&state!=='ready')drawDefender(ts);
+ // predicted trajectory while aiming
+ if(drag&&drag.length>1&&state==='play'&&!ball.flying){
+  const i=dragInfo();
+  if(i.dy<-30){let px=ball.x,py=ball.y,vx=i.dx*2.6*i.power,vy=i.dy*3.4*i.power;const curve=-i.dev*14;
+   for(let k=0;k<22;k++){const dt2=.055;vx+=(curve+wind)*dt2;px+=vx*dt2;py+=vy*dt2;
+    if(py<goal.y+goal.h-6)break;
+    ctx.globalAlpha=.75-k*.03;ctx.fillStyle='#fef9c3';
+    ctx.beginPath();ctx.arc(px,py,Math.max(2.2,5-k*.14),0,7);ctx.fill();}
+   ctx.globalAlpha=1;}
+ }
  drawBall(ts);
  // confetti
  for(const p of particles){
@@ -506,18 +577,40 @@ function draw(ts){
   ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
  }
  if(state==='ready'){
-  ctx.fillStyle='rgba(2,6,23,.55)';ctx.fillRect(0,240,W,150);
+  ctx.fillStyle='rgba(2,6,23,.62)';ctx.fillRect(0,228,W,178);
   ctx.strokeStyle='rgba(250,204,21,.8)';ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(0,240);ctx.lineTo(W,240);ctx.moveTo(0,390);ctx.lineTo(W,390);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,228);ctx.lineTo(W,228);ctx.moveTo(0,406);ctx.lineTo(W,406);ctx.stroke();
   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 28px sans-serif';
   ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=8;
-  ctx.fillText('마지막 1분, 0:3',W/2,302);
-  ctx.font='18px sans-serif';ctx.fillStyle='#fde68a';
-  ctx.fillText('4골을 넣어 역전 우승하세요!',W/2,338);
+  ctx.fillText('마지막 1분, 0:3',W/2,272);
+  ctx.font='bold 18px sans-serif';ctx.fillStyle='#fde68a';
+  ctx.fillText('4골을 넣어 역전 우승하세요!',W/2,302);
+  ctx.font='15px sans-serif';ctx.fillStyle='#e0f2fe';
+  ctx.fillText('👆 위로 그어 슛 · 휘게 그으면 커브 슛',W/2,334);
+  ctx.fillText('🎯 구석·🔥연속 골 보너스 · 🌬 바람 주의',W/2,360);
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='13px sans-serif';
+  ctx.fillText('자세한 규칙은 위쪽 도움말 버튼',W/2,386);
+  ctx.shadowBlur=0;
+ }
+ if(state==='over'){
+  const acc=shots?Math.round(goals/shots*100):0;
+  const grade=goals>=4?(shots<=6?'S':shots<=9?'A':'B'):goals===3?'C':'D';
+  ctx.fillStyle='rgba(2,6,23,.66)';ctx.fillRect(0,238,W,168);
+  ctx.strokeStyle='rgba(250,204,21,.85)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,238);ctx.lineTo(W,238);ctx.moveTo(0,406);ctx.lineTo(W,406);ctx.stroke();
+  ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=8;
+  ctx.fillStyle='#fde047';ctx.font='900 34px sans-serif';
+  ctx.fillText('등급 '+grade+' · '+goals+' : 3',W/2,292);
+  ctx.fillStyle='#fff';ctx.font='bold 17px sans-serif';
+  ctx.fillText('슛 '+shots+'회 · 성공률 '+acc+'% · 최고 연속 '+bestStreak+'골',W/2,330);
+  ctx.fillStyle='#bae6fd';ctx.font='15px sans-serif';
+  ctx.fillText('🎯 구석 골 '+cornerGoals+'개 · 최고 기록 '+best+'골',W/2,360);
+  ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='13px sans-serif';
+  ctx.fillText('아래 다시 하기로 한 번 더!',W/2,388);
   ctx.shadowBlur=0;
  }
 }
-updateHud();requestAnimationFrame(step);
+newWind();updateStreak();updateHud();requestAnimationFrame(step);
 </script>
 </body>
 </html>
